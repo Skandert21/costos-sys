@@ -1,3 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* Global styles and design tokens */
 
 @import "tailwindcss";
+
+:root {
+	--color-bg: #ffffff; /* light */
+	--color-dark: #0F0F0F; /* dark */
+	--color-accent: #82BCFF;
+
+	--text-on-dark: #ffffff;
+	--muted-dark: rgba(15, 15, 15, 0.08);
+	--header-height: 64px;
+	--sidebar-width: 260px;
+}
+
+/* Reset & base */
+* { box-sizing: border-box; }
+html, body, app-root { height: 100%; }
+body {
+	margin: 0;
+	font-family: 'Poppins', Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	background: var(--color-dark); /* dark background for app */
+	color: var(--color-bg);
+}
+
+/* App shell */
+.app { height: 100vh; display:flex; flex-direction:column; }
+.layout { display:flex; flex:1; min-height: calc(100vh - var(--header-height)); }
+
+/* Header and Sidebar should be light (claros) */
+app-header, .header { background: var(--color-bg); color: var(--color-dark); height: var(--header-height); display:flex; align-items:center; padding:0 1rem; border-bottom:1px solid var(--muted-dark); }
+.sidebar { width: var(--sidebar-width); background: var(--color-bg); color: var(--color-dark); padding:1rem; height:100%; }
+
+/* Main content area dark */
+main { flex:1; background: var(--color-dark); color: var(--text-on-dark); padding:1.25rem; overflow:auto; }
+
+/* Utilities */
+.brand { font-weight:700; color:var(--color-dark); }
+.btn-accent{ background:var(--color-accent); color:var(--color-dark); border:none; padding:.45rem .75rem; border-radius:6px; cursor:pointer }
+.menu-btn{ background:transparent; border:0; font-size:1.25rem; cursor:pointer; color:var(--color-dark) }
+
+.nav{ margin-top:1rem }
+.nav a{ display:block; padding:.6rem .5rem; color:var(--color-dark); text-decoration:none; border-radius:6px }
+.nav a.active{ background: color-mix(in srgb, var(--color-accent) 14%, var(--color-bg) 86%); color:var(--color-dark); }
+
+.card{ background: color-mix(in srgb, var(--color-bg) 92%, var(--color-dark) 8%); border:1px solid rgba(255,255,255,0.04); padding:1rem; border-radius:8px }
+
+

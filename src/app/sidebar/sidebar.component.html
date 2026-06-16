@@ -1,0 +1,44 @@
+<div class="sidebar-wrap">
+  <div class="backdrop" *ngIf="open" (click)="close.emit()"></div>
+  <aside class="sidebar" [class.closed]="!open">
+  <div class="logo">GC</div>
+  <div class="profile">
+    <div class="avatar" aria-hidden></div>
+    <div>
+      <div class="name">Usuario</div>
+      <div class="role">Administrador</div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-group">
+      <div class="group-title">Principal</div>
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="onNavigate()"><span class="label">Dashboard</span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="group-title">Gestión Operativa</div>
+      <a routerLink="/insumos" routerLinkActive="active" (click)="onNavigate()"><span class="label">Insumos</span></a>
+      <a routerLink="/proveedores" routerLinkActive="active" (click)="onNavigate()"><span class="label">Proveedores</span></a>
+      <a routerLink="/recetas" routerLinkActive="active" (click)="onNavigate()"><span class="label">Recetas / Productos</span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="group-title">Finanzas</div>
+      <a routerLink="/costos-fijos" routerLinkActive="active" (click)="onNavigate()"><span class="label">Costos Fijos</span></a>
+      <a routerLink="/historial-precios" routerLinkActive="active" (click)="onNavigate()"><span class="label">Historial de Precios</span></a>
+    </div>
+
+    <div class="nav-group">
+      <div class="group-title">Análisis</div>
+      <a routerLink="/simulador" routerLinkActive="active" (click)="onNavigate()"><span class="label">Simulador de Escenarios</span></a>
+      <a routerLink="/reportes" routerLinkActive="active" (click)="onNavigate()"><span class="label">Reportes y Precios</span></a>
+    </div>
+    </nav>
+
+    <div class="spacer" aria-hidden></div>
+    <div class="footer">
+      <a routerLink="/settings" routerLinkActive="active" class="settings-link" (click)="onNavigate()"><i class="fa-solid fa-gear" aria-hidden></i><span class="label">Configuración</span></a>
+    </div>
+  </aside>
+</div>
